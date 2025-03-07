@@ -7,6 +7,7 @@ require('keymaps.git')
 require('keymaps.lsp')
 require('keymaps.telescope')
 require('keymaps.quickfix')
+require('keymaps.copy_buffer_name')
 
 
 -- show/hide line numbers
