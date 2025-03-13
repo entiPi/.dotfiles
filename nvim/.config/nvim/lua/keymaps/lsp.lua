@@ -1,9 +1,12 @@
 -- Global mappings.
-vim.keymap.set('n', '<leader>de', vim.diagnostic.open_float)
 vim.keymap.set('n', '<leader>dn', vim.diagnostic.goto_next)
 vim.keymap.set('n', '<leader>dp', vim.diagnostic.goto_prev)
 vim.keymap.set('n', '<leader>dq', vim.diagnostic.setqflist)
 vim.keymap.set('n', '<leader>ds', vim.diagnostic.open_float)
+vim.keymap.set('n', '<leader>de', function() vim.diagnostic.goto_next{ severity = vim.diagnostic.severity.ERROR } end)
+vim.keymap.set('n', '<leader>dE', function() vim.diagnostic.goto_prev{ severity = vim.diagnostic.severity.ERROR } end)
+vim.keymap.set('n', '<leader>dw', function() vim.diagnostic.goto_next{ severity = vim.diagnostic.severity.WARN } end)
+vim.keymap.set('n', '<leader>dW', function() vim.diagnostic.goto_prev{ severity = vim.diagnostic.severity.WARN } end)
 
 vim.keymap.set('n', '<leader>gh', '<cmd>ClangdSwitchSourceHeader<cr>')
 
