@@ -70,3 +70,8 @@ vim.api.nvim_create_autocmd({ "CompleteDone" }, {
 
 -- filetypes
 vim.filetype.add({extension = {bats = "bash"}})
+
+
+-- Workaround for python version lookup issue in filetype plugin.
+-- See https://github.com/neovim/neovim/issues/20484
+vim.g.python3_host_prog = 'python3'
