@@ -23,4 +23,5 @@ require('lazy').setup({
     require('plugins.lemminx'),
     require('plugins.comment'),
     require('plugins.fetch'),
+    require('plugins.fugitive'),
 })
