@@ -28,6 +28,10 @@ return {
                             systemId = '/home/meistet3/src/simulacrum/share/xsd/Hardware.xsd',
                             pattern = '{[Ss]im,}[Hh]ardware*.xml',
                         },
+                        {
+                            systemId = '/home/meistet3/src/simulacrum/share/xsd/SubDevice.xsd',
+                            pattern = '[Ss]ub[Dd]evice*.xml',
+                        },
                     },
                     server = {
                         workDir = '~/.cache/lemminx',
