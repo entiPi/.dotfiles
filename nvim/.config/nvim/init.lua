@@ -56,6 +56,9 @@ vim.o.matchpairs = table.concat({vim.o.matchpairs,
 vim.o.list = true
 vim.o.listchars = 'tab:▸ ,trail:·,nbsp:⊕'
 
+-- border for floating windows (e.g. lsp-hover)
+vim.o.winborder = 'rounded'
+
 -- autocommands
 -- remove trailing whitespaces
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
