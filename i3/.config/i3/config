@@ -82,18 +82,18 @@ bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
 
 # toggle tiling / floating
-bindsym $mod+shift+space floating toggle
+bindsym $mod+Shift+space floating toggle
 
 # change focus between tiling / floating windows
 bindsym $mod+space focus mode_toggle
 
 # scratchpad
-bindsym $mod+shift+dead_circumflex move scratchpad
-bindsym $mod+shift+apostrophe scratchpad show
+bindsym $mod+Shift+dead_circumflex move scratchpad
+bindsym $mod+Shift+apostrophe scratchpad show
 
 # hierarchical focus
 bindsym $mod+a focus parent
-bindsym $mod+shift+a focus child
+bindsym $mod+Shift+a focus child
 
 # switch to workspace
 bindsym $mod+1 workspace number 1
