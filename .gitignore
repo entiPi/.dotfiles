@@ -28,6 +28,10 @@ __pycache__/
 !/vim/.config/.vim/spell/.gitkeep
 
 
+## nvim
+/nvim/.config/nvim/lazy-lock.json
+
+
 ## git
 
 # gitconfig in repo requires local changes (e.g. email)
