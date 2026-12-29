@@ -76,7 +76,7 @@ vim.keymap.set('n', '<leader>cc', require('funcs.toggle-quickfix').toggle_quickf
 vim.filetype.add({extension = {bats = "bash"}})
 
 -- lsp
-vim.lsp.enable({'clangd', 'neocmake', 'lemminx', 'ruff', 'stylua'})
+vim.lsp.enable({'clangd', 'neocmake', 'lemminx', 'ruff', 'ty', 'stylua'})
 vim.diagnostic.config({
     underline = false,
     virtual_text = false,
