@@ -1,0 +1,30 @@
+FROM debian:sid-slim as lemminx-builder
+
+RUN apt update \
+    && DEBIAN_FRONTEND=noninteractive apt install --yes --no-install-recommends \
+      build-essential \
+      ca-certificates \
+      curl \
+      git \
+      tar \
+      zlib1g-dev \
+    && rm --recursive --force /var/lib/apt/lists/* \
+    && apt clean
+
+RUN export JDK_VERSION=25; \
+    export ARCH="$(dpkg --print-architecture)"; \
+    if [ "$ARCH" = "amd64" ]; then ARCH='x64'; fi; \
+    mkdir /opt/graalvm \
+    && curl -fsSL \
+      "https://download.oracle.com/graalvm/${JDK_VERSION}/latest/graalvm-jdk-${JDK_VERSION}_linux-${ARCH}_bin.tar.gz" \
+    | tar xz -C /opt/graalvm --strip-components=1
+
+RUN git clone https://github.com/eclipse-lemminx/lemminx.git /opt/lemminx
+
+ENV JAVA_HOME=/opt/graalvm
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+WORKDIR /opt/lemminx
+RUN --mount=type=cache,target=/root/.m2 ./mvnw clean package -Dnative -DskipTests
+
+FROM scratch AS lemminx-exporter
+COPY --from=lemminx-builder /opt/lemminx/org.eclipse.lemminx/target/lemminx-* /lemminx

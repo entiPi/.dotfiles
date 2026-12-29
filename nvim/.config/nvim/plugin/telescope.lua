@@ -1,3 +1,18 @@
+vim.pack.add{
+    {
+      src = 'https://github.com/nvim-telescope/telescope.nvim',
+      opts = {
+          defaults = {
+              path_display = {'truncate'},
+              sorting_strategy = 'descending',
+          }
+      },
+    },
+    'https://github.com/nvim-lua/plenary.nvim',
+    'https://github.com/nvim-telescope/telescope-live-grep-args.nvim',
+}
+
+
 --
 -- Retrieves current telescope prompt text or empty string if no current prompt.
 -- Helps to retain text input that was entered in the wrong prompt when opening the correct one.
